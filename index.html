@@ -35,7 +35,6 @@
       font-family: 'Cormorant Garamond', serif;
     }
 
-    /* Floating Background Canvas */
     #fx-canvas {
       position: fixed;
       inset: 0;
@@ -96,7 +95,7 @@
       background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark));
       color: #fff;
       border: none;
-      padding: 1rem 2.3rem;
+      padding: 0.95rem 2.2rem;
       border-radius: 999px;
       font-size: 1rem;
       font-weight: 600;
@@ -110,7 +109,23 @@
       box-shadow: 0 16px 36px rgba(166, 58, 91, 0.36);
     }
 
-    /* Floating Music Button */
+    .btn-soft {
+      background: #FFF4F7;
+      color: var(--rose-dark);
+      border: 1.5px solid var(--rose-soft);
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-soft:hover {
+      background: var(--rose-soft);
+    }
+
+    /* Music Button */
     #music-toggle {
       position: fixed;
       bottom: 22px;
@@ -154,7 +169,6 @@
       100% { box-shadow: 0 0 0 0 rgba(217, 107, 138, 0); }
     }
 
-    /* Layout Sections */
     main {
       position: relative;
       z-index: 2;
@@ -164,7 +178,7 @@
     }
 
     header.hero {
-      min-height: 88vh;
+      min-height: 85vh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -203,12 +217,12 @@
     }
 
     section {
-      padding: 4.5rem 0;
+      padding: 4.2rem 0;
     }
 
     .section-head {
       text-align: center;
-      margin-bottom: 3rem;
+      margin-bottom: 2.8rem;
     }
 
     .section-head h2 {
@@ -249,19 +263,37 @@
       aspect-ratio: 3 / 4;
       border-radius: 15px;
       overflow: hidden;
-      background: var(--bg-blush);
+      background: linear-gradient(135deg, #FFF0F5, #FCE2EA);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
       transition: transform 0.55s ease;
     }
 
     .photo-card:hover .photo-wrap img {
       transform: scale(1.05);
+    }
+
+    .photo-fallback-msg {
+      display: none;
+      text-align: center;
+      padding: 1.2rem;
+      color: var(--rose-dark);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .photo-wrap.broken .photo-fallback-msg {
+      display: block;
     }
 
     .photo-caption {
@@ -311,6 +343,60 @@
       font-size: 0.96rem;
       line-height: 1.65;
       color: var(--text-muted);
+    }
+
+    /* Sweet Wish Jar */
+    .wish-jar-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card-white);
+      border: 1.5px solid var(--rose-soft);
+      border-radius: 26px;
+      padding: 2.4rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(166, 58, 91, 0.08);
+    }
+
+    .wish-note-display {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-style: italic;
+      color: var(--rose-dark);
+      line-height: 1.45;
+      margin: 1rem 0 1.6rem;
+      padding: 0 0.5rem;
+    }
+
+    /* Sweet Wishes Checklist / Blessings */
+    .blessings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .blessing-item {
+      background: #FFFFFF;
+      border-left: 4px solid var(--rose-primary);
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      box-shadow: 0 8px 22px rgba(166, 58, 91, 0.05);
+    }
+
+    .blessing-item strong {
+      display: block;
+      color: var(--rose-dark);
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .blessing-item span {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
     }
 
     /* Heartfelt Letter */
@@ -363,6 +449,10 @@
     .wish-btn-wrap {
       text-align: center;
       margin-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: center;
     }
 
     /* Lightbox */
@@ -427,31 +517,54 @@
     <section id="gallery">
       <div class="section-head">
         <h2>Moments &amp; Radiance</h2>
-        <p>Six snapshots of effortless elegance and genuine joy</p>
+        <p>Six snapshots of effortless elegance and genuine joy — tap any photo to view full size</p>
       </div>
       <div class="gallery-grid">
-        <div class="photo-card" onclick="openLightbox('photo1.jpg')">
-          <div class="photo-wrap"><img src="photo1.jpg" alt="Christianah portrait 1"></div>
+        <div class="photo-card" onclick="openLightboxByKey('photo1')">
+          <div class="photo-wrap" id="wrap-photo1">
+            <img id="img-photo1" alt="Christianah portrait 1">
+            <div class="photo-fallback-msg">Photo 1 loading — check that <code>photo1.jpg</code> is in your repo.</div>
+          </div>
           <div class="photo-caption">Effortless confidence &amp; style</div>
         </div>
-        <div class="photo-card" onclick="openLightbox('photo2.jpg')">
-          <div class="photo-wrap"><img src="photo2.jpg" alt="Christianah portrait 2"></div>
+
+        <div class="photo-card" onclick="openLightboxByKey('photo2')">
+          <div class="photo-wrap" id="wrap-photo2">
+            <img id="img-photo2" alt="Christianah portrait 2">
+            <div class="photo-fallback-msg">Photo 2 loading — check that <code>photo2.jpg</code> is in your repo.</div>
+          </div>
           <div class="photo-caption">A smile that brightens the whole day</div>
         </div>
-        <div class="photo-card" onclick="openLightbox('photo3.jpg')">
-          <div class="photo-wrap"><img src="photo3.jpg" alt="Christianah portrait 3"></div>
+
+        <div class="photo-card" onclick="openLightboxByKey('photo3')">
+          <div class="photo-wrap" id="wrap-photo3">
+            <img id="img-photo3" alt="Christianah portrait 3">
+            <div class="photo-fallback-msg">Photo 3 loading — check that <code>photo3.jpg</code> is in your repo.</div>
+          </div>
           <div class="photo-caption">Grace in every turn</div>
         </div>
-        <div class="photo-card" onclick="openLightbox('photo4.jpg')">
-          <div class="photo-wrap"><img src="photo4.jpg" alt="Christianah portrait 4"></div>
+
+        <div class="photo-card" onclick="openLightboxByKey('photo4')">
+          <div class="photo-wrap" id="wrap-photo4">
+            <img id="img-photo4" alt="Christianah portrait 4">
+            <div class="photo-fallback-msg">Photo 4 loading — check that <code>photo4.jpg</code> is in your repo.</div>
+          </div>
           <div class="photo-caption">Pure sunshine &amp; warmth</div>
         </div>
-        <div class="photo-card" onclick="openLightbox('photo5.jpg')">
-          <div class="photo-wrap"><img src="photo5.jpg" alt="Christianah portrait 5"></div>
+
+        <div class="photo-card" onclick="openLightboxByKey('photo5')">
+          <div class="photo-wrap" id="wrap-photo5">
+            <img id="img-photo5" alt="Christianah portrait 5">
+            <div class="photo-fallback-msg">Photo 5 loading — check that <code>photo5.jpg</code> is in your repo.</div>
+          </div>
           <div class="photo-caption">Poised, classic, unforgettable</div>
         </div>
-        <div class="photo-card" onclick="openLightbox('photo6.jpg')">
-          <div class="photo-wrap"><img src="photo6.jpg" alt="Christianah portrait 6"></div>
+
+        <div class="photo-card" onclick="openLightboxByKey('photo6')">
+          <div class="photo-wrap" id="wrap-photo6">
+            <img id="img-photo6" alt="Christianah portrait 6">
+            <div class="photo-fallback-msg">Photo 6 loading — check that <code>photo6.jpg</code> is in your repo.</div>
+          </div>
           <div class="photo-caption">Joy looks so good on you</div>
         </div>
       </div>
@@ -487,6 +600,47 @@
       </div>
     </section>
 
+    <!-- Sweet Wish Jar -->
+    <section id="wish-jar">
+      <div class="section-head">
+        <h2>Little Notes From The Jar</h2>
+        <p>Tap whenever you want a sweet reminder today</p>
+      </div>
+      <div class="wish-jar-box">
+        <span class="badge">Birthday Note Jar</span>
+        <div class="wish-note-display" id="wish-note-text">
+          “May this new year of your life be soft, bright, and full of pleasant surprises, Christianah.”
+        </div>
+        <button class="btn-soft" id="next-note-btn">Pull Another Sweet Note 💌</button>
+      </div>
+    </section>
+
+    <!-- Birthday Wishes For Your New Year -->
+    <section id="blessings">
+      <div class="section-head">
+        <h2>Wishes For Your New Chapter</h2>
+        <p>Everything good I’m rooting for you to experience</p>
+      </div>
+      <div class="blessings-grid">
+        <div class="blessing-item">
+          <strong>Peace &amp; Calm</strong>
+          <span>Quiet mornings, clear minds, and zero unnecessary stress in your days.</span>
+        </div>
+        <div class="blessing-item">
+          <strong>Big &amp; Small Wins</strong>
+          <span>Doors opening easily and goals falling into place right on time.</span>
+        </div>
+        <div class="blessing-item">
+          <strong>Genuine Laughter</strong>
+          <span>Moments with good people that leave your cheeks hurting in the best way.</span>
+        </div>
+        <div class="blessing-item">
+          <strong>Soft, Sweet Days</strong>
+          <span>Little treats, good music, and reasons to feel grateful every single week.</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Birthday Letter -->
     <section id="letter">
       <div class="section-head">
@@ -504,6 +658,7 @@
 
         <div class="wish-btn-wrap">
           <button class="btn-primary" id="celebrate-btn">Tap to Send Birthday Confetti 🎉</button>
+          <button class="btn-soft" id="heart-shower-btn">Float Extra Hearts 💗</button>
         </div>
       </div>
     </section>
@@ -517,16 +672,69 @@
   </div>
 
   <script>
-    // Soft Romantic Piano-Style Web Audio Synth (No external MP3 needed!)
+    // Smart Photo Loader (tries common extensions automatically so photo2 & photo4 load reliably)
+    const extensions = ['.jpg', '.jpeg', '.JPG', '.JPEG', '.png', '.PNG'];
+    const resolvedSrc = {};
+
+    function initPhotos() {
+      ['photo1', 'photo2', 'photo3', 'photo4', 'photo5', 'photo6'].forEach((key) => {
+        const img = document.getElementById('img-' + key);
+        const wrap = document.getElementById('wrap-' + key);
+        let idx = 0;
+
+        function tryNext() {
+          if (idx >= extensions.length) {
+            wrap.classList.add('broken');
+            return;
+          }
+          const candidate = key + extensions[idx] + '?v=2';
+          idx++;
+          const probe = new Image();
+          probe.onload = () => {
+            img.src = candidate;
+            resolvedSrc[key] = candidate;
+            wrap.classList.remove('broken');
+          };
+          probe.onerror = tryNext;
+          probe.src = candidate;
+        }
+
+        tryNext();
+      });
+    }
+    initPhotos();
+
+    function openLightboxByKey(key) {
+      if (!resolvedSrc[key]) return;
+      document.getElementById('lightbox-img').src = resolvedSrc[key];
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    // Sweet Note Jar
+    const sweetNotes = [
+      '“That burgundy dress look and that bright smile? Unmatched.”',
+      '“You have a way of making ordinary days feel a little brighter just by being around.”',
+      '“Here’s to more great conversations, effortless style, and good energy ahead.”',
+      '“You don’t even try too hard—your warmth and grace just show up naturally.”',
+      '“Wishing you a birthday as sweet, classy, and memorable as you are.”'
+    ];
+    let noteIndex = 0;
+    document.getElementById('next-note-btn').addEventListener('click', () => {
+      noteIndex = (noteIndex + 1) % sweetNotes.length;
+      document.getElementById('wish-note-text').textContent = sweetNotes[noteIndex];
+      burstConfetti();
+    });
+
+    // Soft Romantic Piano-Style Web Audio Synth
     let audioCtx = null;
     let isPlaying = false;
     let melodyTimer = null;
 
     const chords = [
-      [261.63, 329.63, 392.00, 493.88], // Cmaj7
-      [220.00, 261.63, 329.63, 392.00], // Am7
-      [174.61, 220.00, 261.63, 349.23], // Fmaj7
-      [196.00, 246.94, 293.66, 392.00]  // G6
+      [261.63, 329.63, 392.00, 493.88],
+      [220.00, 261.63, 329.63, 392.00],
+      [174.61, 220.00, 261.63, 349.23],
+      [196.00, 246.94, 293.66, 392.00]
     ];
     let step = 0;
 
@@ -592,18 +800,20 @@
     window.addEventListener('resize', resize);
     resize();
 
-    function spawnAmbient() {
-      if (particles.length < 28) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: canvas.height + 30,
-          vy: -(0.5 + Math.random() * 1.1),
-          vx: (Math.random() - 0.5) * 0.6,
-          size: 14 + Math.random() * 12,
-          char: symbols[Math.floor(Math.random() * symbols.length)],
-          alpha: 0.55 + Math.random() * 0.4,
-          confetti: false
-        });
+    function spawnAmbient(count = 1) {
+      for (let i = 0; i < count; i++) {
+        if (particles.length < 48) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: canvas.height + 30,
+            vy: -(0.6 + Math.random() * 1.2),
+            vx: (Math.random() - 0.5) * 0.7,
+            size: 14 + Math.random() * 12,
+            char: symbols[Math.floor(Math.random() * symbols.length)],
+            alpha: 0.6 + Math.random() * 0.35,
+            confetti: false
+          });
+        }
       }
     }
 
@@ -628,7 +838,7 @@
 
     function animate() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      spawnAmbient();
+      spawnAmbient(1);
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
@@ -660,7 +870,6 @@
     }
     animate();
 
-    // Splash Button & Confetti Button
     document.getElementById('enter-btn').addEventListener('click', () => {
       document.getElementById('welcome-overlay').classList.add('hidden');
       startMusic();
@@ -668,11 +877,7 @@
     });
 
     document.getElementById('celebrate-btn').addEventListener('click', burstConfetti);
-
-    function openLightbox(src) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox').classList.add('open');
-    }
+    document.getElementById('heart-shower-btn').addEventListener('click', () => spawnAmbient(18));
   </script>
 </body>
 </html>
