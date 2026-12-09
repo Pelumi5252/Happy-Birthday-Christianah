@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday, Christianah ✨</title>
+  <meta property="og:title" content="Happy Birthday, Christianah ✨" />
+  <meta property="og:description" content="A little birthday surprise filled with sweet notes, favorite moments, and warm wishes for you." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -253,9 +256,14 @@
       cursor: pointer;
     }
 
-    .photo-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 22px 45px rgba(166, 58, 91, 0.15);
+    @media (hover: hover) {
+      .photo-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 22px 45px rgba(166, 58, 91, 0.15);
+      }
+      .photo-card:hover .photo-wrap img {
+        transform: scale(1.05);
+      }
     }
 
     .photo-wrap {
@@ -279,10 +287,6 @@
       transition: transform 0.55s ease;
     }
 
-    .photo-card:hover .photo-wrap img {
-      transform: scale(1.05);
-    }
-
     .photo-fallback-msg {
       display: none;
       text-align: center;
@@ -290,6 +294,10 @@
       color: var(--rose-dark);
       font-size: 0.9rem;
       line-height: 1.5;
+    }
+
+    .photo-wrap.broken img {
+      display: none;
     }
 
     .photo-wrap.broken .photo-fallback-msg {
@@ -323,8 +331,10 @@
       transition: transform 0.3s ease;
     }
 
-    .compliment-card:hover {
-      transform: translateY(-5px);
+    @media (hover: hover) {
+      .compliment-card:hover {
+        transform: translateY(-5px);
+      }
     }
 
     .compliment-icon {
@@ -371,7 +381,7 @@
       padding: 0 0.5rem;
     }
 
-    /* Sweet Wishes Checklist / Blessings */
+    /* Blessings Grid */
     .blessings-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -397,6 +407,51 @@
       color: var(--text-muted);
       font-size: 0.92rem;
       line-height: 1.55;
+    }
+
+    /* Make a Wish Strip */
+    .wish-maker-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--rose-soft);
+      border-radius: 26px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(166, 58, 91, 0.07);
+    }
+
+    .wish-input-row {
+      display: flex;
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .wish-input-row input {
+      flex: 1 1 260px;
+      padding: 0.85rem 1.15rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--rose-soft);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #FFFDFC;
+      outline: none;
+    }
+
+    .wish-input-row input:focus {
+      border-color: var(--rose-primary);
+    }
+
+    #wish-sealed-msg {
+      margin-top: 1.1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--rose-dark);
+      min-height: 1.6rem;
     }
 
     /* Heartfelt Letter */
@@ -459,21 +514,45 @@
     #lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(34, 18, 24, 0.88);
+      background: rgba(34, 18, 24, 0.9);
       z-index: 1000;
       display: none;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
+      gap: 0.9rem;
     }
 
     #lightbox.open { display: flex; }
 
     #lightbox img {
       max-width: 92vw;
-      max-height: 85vh;
+      max-height: 78vh;
       border-radius: 16px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    #lightbox-caption {
+      color: #FFE4EC;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      text-align: center;
+    }
+
+    #lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
     }
 
     footer {
@@ -520,50 +599,50 @@
         <p>Six snapshots of effortless elegance and genuine joy — tap any photo to view full size</p>
       </div>
       <div class="gallery-grid">
-        <div class="photo-card" onclick="openLightboxByKey('photo1')">
+        <div class="photo-card" onclick="openLightboxByKey('photo1', 'Effortless confidence & style')">
           <div class="photo-wrap" id="wrap-photo1">
             <img id="img-photo1" alt="Christianah portrait 1">
-            <div class="photo-fallback-msg">Photo 1 loading — check that <code>photo1.jpg</code> is in your repo.</div>
+            <div class="photo-fallback-msg">Photo 1 not found — make sure <code>photo1.jpg</code> is uploaded in the repo root.</div>
           </div>
           <div class="photo-caption">Effortless confidence &amp; style</div>
         </div>
 
-        <div class="photo-card" onclick="openLightboxByKey('photo2')">
+        <div class="photo-card" onclick="openLightboxByKey('photo2', 'A smile that brightens the whole day')">
           <div class="photo-wrap" id="wrap-photo2">
             <img id="img-photo2" alt="Christianah portrait 2">
-            <div class="photo-fallback-msg">Photo 2 loading — check that <code>photo2.jpg</code> is in your repo.</div>
+            <div class="photo-fallback-msg">Photo 2 not found — make sure <code>photo2.jpg</code> is uploaded in the repo root.</div>
           </div>
           <div class="photo-caption">A smile that brightens the whole day</div>
         </div>
 
-        <div class="photo-card" onclick="openLightboxByKey('photo3')">
+        <div class="photo-card" onclick="openLightboxByKey('photo3', 'Grace in every turn')">
           <div class="photo-wrap" id="wrap-photo3">
             <img id="img-photo3" alt="Christianah portrait 3">
-            <div class="photo-fallback-msg">Photo 3 loading — check that <code>photo3.jpg</code> is in your repo.</div>
+            <div class="photo-fallback-msg">Photo 3 not found — make sure <code>photo3.jpg</code> is uploaded in the repo root.</div>
           </div>
           <div class="photo-caption">Grace in every turn</div>
         </div>
 
-        <div class="photo-card" onclick="openLightboxByKey('photo4')">
+        <div class="photo-card" onclick="openLightboxByKey('photo4', 'Pure sunshine & warmth')">
           <div class="photo-wrap" id="wrap-photo4">
             <img id="img-photo4" alt="Christianah portrait 4">
-            <div class="photo-fallback-msg">Photo 4 loading — check that <code>photo4.jpg</code> is in your repo.</div>
+            <div class="photo-fallback-msg">Photo 4 not found — make sure <code>photo4.jpg</code> is uploaded in the repo root.</div>
           </div>
           <div class="photo-caption">Pure sunshine &amp; warmth</div>
         </div>
 
-        <div class="photo-card" onclick="openLightboxByKey('photo5')">
+        <div class="photo-card" onclick="openLightboxByKey('photo5', 'Poised, classic, unforgettable')">
           <div class="photo-wrap" id="wrap-photo5">
             <img id="img-photo5" alt="Christianah portrait 5">
-            <div class="photo-fallback-msg">Photo 5 loading — check that <code>photo5.jpg</code> is in your repo.</div>
+            <div class="photo-fallback-msg">Photo 5 not found — make sure <code>photo5.jpg</code> is uploaded in the repo root.</div>
           </div>
           <div class="photo-caption">Poised, classic, unforgettable</div>
         </div>
 
-        <div class="photo-card" onclick="openLightboxByKey('photo6')">
+        <div class="photo-card" onclick="openLightboxByKey('photo6', 'Joy looks so good on you')">
           <div class="photo-wrap" id="wrap-photo6">
             <img id="img-photo6" alt="Christianah portrait 6">
-            <div class="photo-fallback-msg">Photo 6 loading — check that <code>photo6.jpg</code> is in your repo.</div>
+            <div class="photo-fallback-msg">Photo 6 not found — make sure <code>photo6.jpg</code> is uploaded in the repo root.</div>
           </div>
           <div class="photo-caption">Joy looks so good on you</div>
         </div>
@@ -641,6 +720,21 @@
       </div>
     </section>
 
+    <!-- Make a Birthday Wish -->
+    <section id="make-a-wish">
+      <div class="section-head">
+        <h2>Make a Birthday Wish</h2>
+        <p>Write one thing you’re hoping for this year and send a little spark into the air</p>
+      </div>
+      <div class="wish-maker-box">
+        <div class="wish-input-row">
+          <input type="text" id="wish-input" maxlength="140" placeholder="Type a birthday wish for your new year..." aria-label="Type a birthday wish">
+          <button class="btn-soft" id="seal-wish-btn">Send Wish ✨</button>
+        </div>
+        <div id="wish-sealed-msg"></div>
+      </div>
+    </section>
+
     <!-- Birthday Letter -->
     <section id="letter">
       <div class="section-head">
@@ -650,7 +744,7 @@
         <div class="letter-greeting">Dear Christianah,</div>
         <div class="letter-body">
           <p>Happy Birthday! Today felt like the perfect excuse to put together something special just to remind you how appreciated you are.</p>
-          <p>Getting to know you and sharing the friendship we have has been genuinely wonderful. You bring a rare mix of warmth, elegance, and realness into the lives of the people lucky enough to know you—and honestly, I’m always glad whenever our paths cross.</p>
+          <p>Getting to know you and the friendship we share has been genuinely wonderful. You bring a rare mix of warmth, elegance, and realness into the lives of the people lucky enough to know you—and honestly, I’m always glad whenever our paths cross.</p>
           <p>As you step into this new chapter, my wish for you is simple: may this year bring you peace of mind, answered prayers, endless reasons to smile like you do in these photos, and moments that leave you truly happy.</p>
           <p>Enjoy every second of your day—you deserve to be celebrated properly.</p>
         </div>
@@ -667,13 +761,15 @@
   <footer>Made specially for Christianah’s Birthday 🌸</footer>
 
   <!-- Lightbox -->
-  <div id="lightbox" onclick="this.classList.remove('open')">
+  <div id="lightbox" onclick="closeLightbox(event)">
+    <button id="lightbox-close" aria-label="Close photo preview">×</button>
     <img id="lightbox-img" src="" alt="Full view">
+    <div id="lightbox-caption"></div>
   </div>
 
   <script>
-    // Smart Photo Loader (tries common extensions automatically so photo2 & photo4 load reliably)
-    const extensions = ['.jpg', '.jpeg', '.JPG', '.JPEG', '.png', '.PNG'];
+    // Smart Photo Loader
+    const extensions = ['.jpg', '.jpeg', '.JPG', '.JPEG', '.png', '.PNG', '.webp'];
     const resolvedSrc = {};
 
     function initPhotos() {
@@ -687,7 +783,7 @@
             wrap.classList.add('broken');
             return;
           }
-          const candidate = key + extensions[idx] + '?v=2';
+          const candidate = key + extensions[idx] + '?v=3';
           idx++;
           const probe = new Image();
           probe.onload = () => {
@@ -704,10 +800,17 @@
     }
     initPhotos();
 
-    function openLightboxByKey(key) {
+    function openLightboxByKey(key, captionText) {
       if (!resolvedSrc[key]) return;
       document.getElementById('lightbox-img').src = resolvedSrc[key];
+      document.getElementById('lightbox-caption').textContent = captionText || '';
       document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.id === 'lightbox-close') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
     }
 
     // Sweet Note Jar
@@ -723,6 +826,19 @@
       noteIndex = (noteIndex + 1) % sweetNotes.length;
       document.getElementById('wish-note-text').textContent = sweetNotes[noteIndex];
       burstConfetti();
+    });
+
+    // Make a Wish Handler
+    document.getElementById('seal-wish-btn').addEventListener('click', () => {
+      const input = document.getElementById('wish-input');
+      const msg = document.getElementById('wish-sealed-msg');
+      const val = input.value.trim();
+      msg.textContent = val
+        ? `“${val}” — sent out with birthday sparkles for Christianah ✨`
+        : 'A quiet birthday wish sent out into your new year ✨';
+      input.value = '';
+      burstConfetti();
+      spawnAmbient(14);
     });
 
     // Soft Romantic Piano-Style Web Audio Synth
